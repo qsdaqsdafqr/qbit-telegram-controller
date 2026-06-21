@@ -1,0 +1,17 @@
+services:
+  qbit-telegram-controller:
+    image: ghcr.io/qsdaqsdafqr/qbit-telegram-controller:release
+    container_name: qbit-telegram-controller
+    network_mode: host
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
